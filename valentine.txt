@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine 💖</title>
+  <style>
+    body {
+      background: #ffe6ee;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 40px;
+      overflow: hidden;
+    }
+    img {
+      width: 220px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      color: #e6005c;
+    }
+    button {
+      padding: 12px 22px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin: 10px;
+    }
+    #yes {
+      background-color: #ff4d88;
+      color: white;
+    }
+    #no {
+      background-color: #cccccc;
+      position: absolute;
+    }
+    #message {
+      margin-top: 25px;
+      font-size: 18px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" alt="Minion Love">
+
+  <h1>Elodie, do you wanna be my Valentine? 💘</h1>
+
+  <button id="yes" onclick="yesClicked()">Yes 💖</button>
+  <button id="no" onmouseover="moveNo()">No 💔</button>
+
+  <div id="message"></div>
+
+  <script>
+    const messages = [
+      "Non ? Même si je te ramène du chocolat ? 🍫",
+      "Même avec un dîner romantique ? 🍝🕯️",
+      "Et si je te fais rire toute la soirée ? 😌",
+      "Allez Elodie 😭💘",
+      "Ok là tu fais exprès 😅"
+    ];
+
+    let i = 0;
+
+    function moveNo() {
+      const noBtn = document.getElementById("no");
+      noBtn.style.top = Math.random() * 80 + "vh";
+      noBtn.style.left = Math.random() * 80 + "vw";
+
+      document.getElementById("message").innerText =
+        messages[i % messages.length];
+      i++;
+    }
+
+    function yesClicked() {
+      document.body.innerHTML = `
+        <h1>YEEEEES 💖</h1>
+        <p style="font-size:22px;">
+          Alors Elodie… <br><br>
+          on va dîner ensemble 🍽️❤️
+        </p>
+        <img src="https://media.giphy.com/media/l0MYyda8S9ghzNebm/giphy.gif">
+      `;
+    }
+  </script>
+
+</body>
+</html>
